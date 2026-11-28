@@ -24,7 +24,7 @@ Hammasi `src/hooks/` da, `src/hooks/index.js` dan bitta joydan import qilinadi.
 |---|---|---|
 | `useFetch(url)` | Ma'lumotni yuklaydi, `{ data, loading, error, refetch }` qaytaradi. Eski so'rovni `AbortController` bilan to'xtatadi, 404/500 ni o'zim tekshiraman, chunki `fetch` buni xato deb hisoblamaydi. | Menyu sahifasi, «Menyuni yangilash» tugmasi |
 | `useLocalStorage(key, initial)` | `useState` ga o'xshaydi, lekin qiymatni localStorage'ga yozadi. Birinchi renderda o'qiydi, buzilgan JSON bo'lsa yiqilmaydi. `storage` hodisasini tinglaydi — ikkinchi tabda savatcha o'zgarsa bu yerda ham yangilanadi. | Savatcha |
-| `useToggle(initial)` | `true/false` almashtiradi, `[value, toggle, setValue]` qaytaradi. | Taom kartasidagi «Batafsil» oynasi |
+| `useToggle(initial)` | `true/false` almashtiradi, `[value, toggle, setValue]` qaytaradi. | Taomdagi «Batafsil» oynasi va telefonda pastdan chiqadigan savatcha |
 | `useDebounce(value, delay)` | Qiymatni `delay` ms kutib qaytaradi, har harfda qidirmaslik uchun. Cleanup'da taymerni tozalaydi. | Menyu qidiruvi |
 | `useOnlineStatus()` | `online` / `offline` hodisalarini tinglaydi, komponent yopilganda listener'larni olib tashlaydi. | Offline banner, buyurtma tugmasi |
 | `usePrevious(value)` | Oldingi qiymatni qaytaradi. | Savatchada «oldin: 2 ta → hozir: 3 ta» |

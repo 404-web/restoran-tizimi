@@ -1,10 +1,10 @@
 [
-  { "id": 1, "nom": "Osh", "narx": 45000, "kategoriya": "Asosiy", "rasm": "🍚", "tavsif": "Toshkentcha to'y oshi: guruch, sabzi, mol go'shti, no'xat va mayiz." },
-  { "id": 2, "nom": "Lag'mon", "narx": 38000, "kategoriya": "Asosiy", "rasm": "🍜", "tavsif": "Qo'lda cho'zilgan xamir, go'sht va sabzavotli quyuq sous." },
-  { "id": 3, "nom": "Manti (5 dona)", "narx": 35000, "kategoriya": "Asosiy", "rasm": "🥟", "tavsif": "Bug'da pishgan, qiyma va piyozli. Qaymoq bilan beriladi." },
-  { "id": 4, "nom": "Shashlik", "narx": 28000, "kategoriya": "Asosiy", "rasm": "🍢", "tavsif": "Ko'mirda pishgan qo'y go'shti, piyoz va non bilan." },
-  { "id": 5, "nom": "Achchiq-chuchuk", "narx": 15000, "kategoriya": "Salat", "rasm": "🥗", "tavsif": "Pomidor, piyoz va achchiq qalampir — oshga eng mos salat." },
-  { "id": 6, "nom": "Somsa", "narx": 9000, "kategoriya": "Pishiriq", "rasm": "🥐", "tavsif": "Tandirda pishgan qatlama somsa, go'sht va dumba bilan." },
-  { "id": 7, "nom": "Ko'k choy", "narx": 6000, "kategoriya": "Ichimlik", "rasm": "🍵", "tavsif": "Choynakda damlangan ko'k choy." },
-  { "id": 8, "nom": "Kompot", "narx": 10000, "kategoriya": "Ichimlik", "rasm": "🧃", "tavsif": "Uy kompoti: o'rik va olcha." }
+  { "id": 1, "nom": "Osh", "narx": 45000, "kategoriya": "Asosiy", "rasm": "", "tavsif": "Toshkentcha to'y oshi: guruch, sabzi, mol go'shti, no'xat va mayiz." },
+  { "id": 2, "nom": "Lag'mon", "narx": 38000, "kategoriya": "Asosiy", "rasm": "", "tavsif": "Qo'lda cho'zilgan xamir, go'sht va sabzavotli quyuq sous." },
+  { "id": 3, "nom": "Manti (5 dona)", "narx": 35000, "kategoriya": "Asosiy", "rasm": "", "tavsif": "Bug'da pishgan, qiyma va piyozli. Qaymoq bilan beriladi." },
+  { "id": 4, "nom": "Shashlik", "narx": 28000, "kategoriya": "Asosiy", "rasm": "", "tavsif": "Ko'mirda pishgan qo'y go'shti, piyoz va non bilan." },
+  { "id": 5, "nom": "Achchiq-chuchuk", "narx": 15000, "kategoriya": "Salat", "rasm": "", "tavsif": "Pomidor, piyoz va achchiq qalampir — oshga eng mos salat." },
+  { "id": 6, "nom": "Somsa", "narx": 9000, "kategoriya": "Pishiriq", "rasm": "", "tavsif": "Tandirda pishgan qatlama somsa, go'sht va dumba bilan." },
+  { "id": 7, "nom": "Ko'k choy", "narx": 6000, "kategoriya": "Ichimlik", "rasm": "", "tavsif": "Choynakda damlangan ko'k choy." },
+  { "id": 8, "nom": "Kompot", "narx": 10000, "kategoriya": "Ichimlik", "rasm": "", "tavsif": "Uy kompoti: o'rik va olcha." }
 ]

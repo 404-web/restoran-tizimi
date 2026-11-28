@@ -30,16 +30,20 @@ export default function App() {
 
   return (
     <>
-      {!isOnline && <div className="offline">📡 Offline — buyurtma yuborilmaydi</div>}
+      {!isOnline && (
+        <div className="offline" role="status">
+          Internet yo'q — buyurtma yuborilmaydi
+        </div>
+      )}
 
       <header className="header">
-        <h1>
-          Restoran <span>tizimi</span>
-        </h1>
-        <p className="muted">Milliy taomlar · tez buyurtma</p>
+        <div className="wrap header-in">
+          <span className="brand">Restoran tizimi</span>
+          <span className="header-meta">Milliy oshxona</span>
+        </div>
       </header>
 
-      <main className="layout">
+      <main className="wrap layout">
         <Menu onAdd={addToCart} />
         <Cart
           cart={cart}
@@ -49,6 +53,10 @@ export default function App() {
           isOnline={isOnline}
         />
       </main>
+
+      <footer className="footer">
+        <div className="wrap">Narxlar so'mda, xizmat haqi kiritilmagan.</div>
+      </footer>
     </>
   );
 }
