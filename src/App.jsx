@@ -1,32 +1,22 @@
-import { useLocalStorage, useOnlineStatus } from "./hooks";
+import { useState } from "react";
+import { useRole, ROLES } from "./context/RoleContext";
+import { useOnline } from "./context/OnlineContext";
+import Header from "./components/Header";
+import RoleSelect from "./components/RoleSelect";
 import Menu from "./components/Menu";
 import Cart from "./components/Cart";
+import Orders from "./components/Orders";
+
+const PAGE_LABELS = { menu: "Menyu va savatcha", orders: "Buyurtmalar" };
 
 export default function App() {
-  const [cart, setCart] = useLocalStorage("restoran-cart", []);
-  const isOnline = useOnlineStatus();
+  const { role, pages } = useRole();
+  const isOnline = useOnline();
+  const [page, setPage] = useState("menu");
 
-  const addToCart = (taom) => {
-    setCart((prev) => {
-      const exists = prev.find((item) => item.id === taom.id);
-      if (exists) {
-        return prev.map((item) =>
-          item.id === taom.id ? { ...item, soni: item.soni + 1 } : item
-        );
-      }
-      return [...prev, { id: taom.id, nom: taom.nom, narx: taom.narx, soni: 1 }];
-    });
-  };
-
-  const plus = (id) =>
-    setCart((prev) => prev.map((item) => (item.id === id ? { ...item, soni: item.soni + 1 } : item)));
-
-  const minus = (id) =>
-    setCart((prev) =>
-      prev
-        .map((item) => (item.id === id ? { ...item, soni: item.soni - 1 } : item))
-        .filter((item) => item.soni > 0)
-    );
+  // savatcha menyu bilan bitta ekranda turadi, shuning uchun "cart" alohida tab emas
+  const tabs = pages.filter((p) => p !== "cart");
+  const current = tabs.includes(page) ? page : tabs[0];
 
   return (
     <>
@@ -36,23 +26,38 @@ export default function App() {
         </div>
       )}
 
-      <header className="header">
-        <div className="wrap header-in">
-          <span className="brand">Restoran tizimi</span>
-          <span className="header-meta">Milliy oshxona</span>
-        </div>
-      </header>
+      <Header />
 
-      <main className="wrap layout">
-        <Menu onAdd={addToCart} />
-        <Cart
-          cart={cart}
-          onPlus={plus}
-          onMinus={minus}
-          onClear={() => setCart([])}
-          isOnline={isOnline}
-        />
-      </main>
+      {!role ? (
+        <RoleSelect />
+      ) : (
+        <>
+          {tabs.length > 1 && (
+            <nav className="wrap pages" aria-label="Bo'limlar">
+              {tabs.map((p) => (
+                <button
+                  key={p}
+                  className={p === current ? "tab active" : "tab"}
+                  aria-pressed={p === current}
+                  onClick={() => setPage(p)}
+                >
+                  {PAGE_LABELS[p]}
+                </button>
+              ))}
+            </nav>
+          )}
+
+          <main className="wrap layout" aria-label={ROLES[role].label}>
+            {current === "menu" && (
+              <>
+                <Menu />
+                {pages.includes("cart") && <Cart />}
+              </>
+            )}
+            {current === "orders" && <Orders />}
+          </main>
+        </>
+      )}
 
       <footer className="footer">
         <div className="wrap">Narxlar so'mda, xizmat haqi kiritilmagan.</div>

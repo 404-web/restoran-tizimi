@@ -4,7 +4,7 @@ import MenuItem from "./MenuItem";
 
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
 
-export default function Menu({ onAdd }) {
+export default function Menu() {
   const { data: menu, loading, error, refetch } = useFetch("/menu.json");
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("Hammasi");
@@ -87,7 +87,7 @@ export default function Menu({ onAdd }) {
             </h3>
             <ul className="items">
               {g.items.map((taom) => (
-                <MenuItem key={taom.id} taom={taom} index={taom.id} onAdd={onAdd} />
+                <MenuItem key={taom.id} taom={taom} index={taom.id} />
               ))}
             </ul>
           </div>

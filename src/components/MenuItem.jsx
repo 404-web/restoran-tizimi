@@ -1,8 +1,19 @@
+import { useDispatch } from "react-redux";
 import { useToggle } from "../hooks";
 import { formatSum } from "../utils";
+import { addItem } from "../store/cartSlice";
+import { useToast } from "../context/ToastContext";
 
-export default function MenuItem({ taom, index, onAdd }) {
+export default function MenuItem({ taom, index }) {
   const [isOpen, toggleOpen] = useToggle(false);
+  const dispatch = useDispatch();
+  const toast = useToast();
+
+  // oldin onAdd App -> Menu -> MenuItem bo'ylab 3 qavat props bilan kelardi
+  const onAdd = (t) => {
+    dispatch(addItem(t));
+    toast(`${t.nom} savatchaga qo'shildi`);
+  };
 
   return (
     <li className="item">

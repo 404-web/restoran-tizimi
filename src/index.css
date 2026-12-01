@@ -8,6 +8,8 @@
   --accent: #c9a25e;
   --accent-ink: #17120a;
   --danger: #d9776b;
+  --ok: #8fb573;
+  color-scheme: dark;
 
   --serif: "Cormorant Garamond", Georgia, serif;
   --sans: "Manrope", system-ui, sans-serif;
@@ -18,6 +20,21 @@
   color: var(--text);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
+}
+
+/* yorug' rejim — kunduzgi zal uchun; qorong'i — oshxona ekrani (standart) */
+:root[data-theme="light"] {
+  --bg: #f6f1e8;
+  --surface: #fffaf2;
+  --text: #1d1813;
+  --muted: #6b6052;
+  --faint: #9a8f80;
+  --line: #ddd3c3;
+  --accent: #8a6420;
+  --accent-ink: #fffaf2;
+  --danger: #b4483b;
+  --ok: #4e7a35;
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
@@ -231,3 +248,43 @@ h1, h2, h3, p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- 2-qadam: tema, rol, buyurtmalar, toast ---------- */
+body { transition: background-color .2s, color .2s; }
+.header-right { display: flex; align-items: center; gap: 16px; }
+.theme-btn {
+  width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line);
+  background: var(--surface); font-size: 1.1rem; line-height: 1; display: grid; place-items: center;
+}
+.theme-btn:hover { border-color: var(--accent); }
+
+.pages { display: flex; gap: 8px; padding-top: 24px; flex-wrap: wrap; }
+
+.role-screen { padding-block: 48px 128px; }
+.role-sub { color: var(--muted); margin: 16px 0 32px; font-size: 1.1rem; }
+.roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.role-card {
+  text-align: left; padding: 24px; border: 1px solid var(--line); background: var(--surface);
+  border-radius: 4px; display: flex; flex-direction: column; gap: 8px; transition: border-color .15s;
+}
+.role-card b { font-family: var(--serif); font-size: 1.75rem; font-weight: 600; }
+.role-card span { color: var(--muted); font-size: 0.9rem; }
+.role-card:hover { border-color: var(--accent); }
+
+.orders { flex: 1; min-width: 0; }
+.order-list { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.order { border: 1px solid var(--line); background: var(--surface); padding: 20px; border-radius: 4px; }
+.order.done { opacity: .6; }
+.order-head { display: flex; gap: 12px; align-items: baseline; color: var(--muted); font-size: .875rem; }
+.order-head b { color: var(--text); font-size: 1rem; }
+.order-status { margin-left: auto; text-transform: uppercase; letter-spacing: .12em; font-size: .7rem; color: var(--accent); }
+.order.done .order-status { color: var(--ok); }
+.order-items { list-style: none; padding: 0; margin: 12px 0; }
+.order-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+
+.toasts { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 100;
+  display: flex; flex-direction: column; gap: 8px; width: min(360px, calc(100% - 32px)); pointer-events: none; }
+.toast { background: var(--text); color: var(--bg); padding: 12px 16px; border-radius: 4px;
+  font-size: .9rem; font-weight: 600; animation: toast-in .2s ease-out; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(-8px); } }

@@ -1,9 +1,25 @@
+import { useDispatch, useSelector } from "react-redux";
 import { usePrevious, useToggle } from "../hooks";
 import { formatSum } from "../utils";
+import { addItem, removeItem, clear, selectCart, selectCount, selectTotal } from "../store/cartSlice";
+import { placeOrder } from "../store/ordersSlice";
+import { useOnline } from "../context/OnlineContext";
+import { useToast } from "../context/ToastContext";
 
-export default function Cart({ cart, onPlus, onMinus, onClear, isOnline }) {
-  const count = cart.reduce((sum, item) => sum + item.soni, 0);
-  const total = cart.reduce((sum, item) => sum + item.narx * item.soni, 0);
+export default function Cart() {
+  const cart = useSelector(selectCart);
+  const count = useSelector(selectCount);
+  const total = useSelector(selectTotal);
+  const dispatch = useDispatch();
+  const isOnline = useOnline();
+  const toast = useToast();
+
+  const order = () => {
+    dispatch(placeOrder(cart, total));
+    dispatch(clear());
+    setOpen(false);
+    toast("Buyurtma qabul qilindi ✅");
+  };
   const prevCount = usePrevious(count);
   // telefonda savatcha pastdan chiqadigan panel — shu hook bilan ochiladi
   const [isOpen, toggleOpen, setOpen] = useToggle(false);
@@ -43,11 +59,11 @@ export default function Cart({ cart, onPlus, onMinus, onClear, isOnline }) {
                     <span className="line-sum">{formatSum(item.narx * item.soni)}</span>
                   </div>
                   <div className="qty">
-                    <button onClick={() => onMinus(item.id)} aria-label={`${item.nom}: kamaytirish`}>
+                    <button onClick={() => dispatch(removeItem(item.id))} aria-label={`${item.nom}: kamaytirish`}>
                       −
                     </button>
                     <span aria-live="polite">{item.soni}</span>
-                    <button onClick={() => onPlus(item.id)} aria-label={`${item.nom}: ko'paytirish`}>
+                    <button onClick={() => dispatch(addItem(item))} aria-label={`${item.nom}: ko'paytirish`}>
                       +
                     </button>
                   </div>
@@ -60,10 +76,10 @@ export default function Cart({ cart, onPlus, onMinus, onClear, isOnline }) {
               <b>{formatSum(total)}</b>
             </div>
 
-            <button className="btn btn-wide" disabled={!isOnline}>
+            <button className="btn btn-wide" disabled={!isOnline} onClick={order}>
               {isOnline ? "Buyurtma berish" : "Offline — yuborilmaydi"}
             </button>
-            <button className="link clear" onClick={onClear}>
+            <button className="link clear" onClick={() => dispatch(clear())}>
               Savatchani tozalash
             </button>
           </>
